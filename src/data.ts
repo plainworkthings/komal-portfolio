@@ -110,12 +110,12 @@ export const caseStudy = {
     { src: asset('images/case-study/phones/android-community.webp'), label: 'Android community', platform: 'Android' },
     { src: asset('images/case-study/phones/ios-profile.webp'), label: 'iOS profile', platform: 'iOS' },
     { src: asset('images/case-study/phones/ios-growth.webp'), label: 'iOS growth', platform: 'iOS' },
-    { src: asset('images/case-study/phones/android-home.webp'), label: 'Android homepage', platform: 'Android' },
   ],
   boards: [
     { src: asset('images/case-study/boards/ios-tab-bar.webp'), label: 'iOS tab bar presentation' },
     { src: asset('images/case-study/boards/android-homepage.webp'), label: 'Android homepage presentation' },
     { src: asset('images/case-study/boards/android-screens.webp'), label: 'Android key screens' },
+    { src: asset('images/case-study/boards/ios-screens.webp'), label: 'iOS supporting screens' },
     { src: asset('images/case-study/cc_12.webp'), label: 'High-fidelity wireframes' },
   ],
   gallery: Array.from({ length: 15 }, (_, i) =>
