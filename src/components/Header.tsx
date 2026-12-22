@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import { useEffect, useState } from 'react'
-import { navItems } from '../data'
+import { navItems, profile } from '../data'
 
 export function Header() {
   const [active, setActive] = useState('top')
@@ -96,14 +96,10 @@ export function Header() {
 
         <div className="flex shrink-0 items-center gap-2">
           <a
-            href="#contact"
+            href={`mailto:${profile.email}`}
             className="hidden rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white shadow-md shadow-brand/30 transition hover:bg-brandDark sm:inline-flex"
-            onClick={(event) => {
-              event.preventDefault()
-              go('contact')
-            }}
           >
-            Hire Me
+            Get in Touch
           </a>
           <button
             type="button"
@@ -148,14 +144,11 @@ export function Header() {
                 </a>
               ))}
               <a
-                href="#contact"
+                href={`mailto:${profile.email}`}
                 className="mt-2 rounded-full bg-brand px-4 py-3 text-center text-sm font-semibold text-white"
-                onClick={(event) => {
-                  event.preventDefault()
-                  go('contact')
-                }}
+                onClick={() => setOpen(false)}
               >
-                Hire Me
+                Get in Touch
               </a>
             </nav>
           </motion.div>

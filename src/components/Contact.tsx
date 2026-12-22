@@ -3,16 +3,25 @@ import { Reveal, SectionDecor, SectionHeading } from './Reveal'
 
 const links = [
   {
+    label: 'Email',
+    value: profile.email,
+    href: `mailto:${profile.email}`,
+    mark: '@',
+    external: false,
+  },
+  {
     label: 'LinkedIn',
     value: 'linkedin.com/in/komal-raghorte-69a35b1a4',
     href: profile.linkedin,
     mark: 'in',
+    external: true,
   },
   {
     label: 'Behance',
     value: 'behance.net/komalraghorte',
     href: profile.behance,
     mark: 'Be',
+    external: true,
   },
 ]
 
@@ -26,23 +35,21 @@ export function Contact() {
           <Reveal className="min-w-0">
             <p className="w-full max-w-xl leading-8 text-body">
               I am available for full-time and freelance opportunities in graphic design and UI/UX. If you
-              would like to collaborate on mobile visuals, website concepts, or product interfaces, reach
-              out on LinkedIn or Behance.
+              would like to collaborate on mobile visuals, website concepts, or product interfaces, email
+              me or reach out on LinkedIn or Behance.
             </p>
             <a
-              href={profile.behance}
-              target="_blank"
-              rel="noreferrer"
+              href={`mailto:${profile.email}`}
               className="mt-6 inline-flex rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition hover:bg-brandDark"
             >
-              View Behance Profile ↗
+              Get in Touch
             </a>
           </Reveal>
 
           <Reveal className="min-w-0">
             <div className="relative min-w-0">
-              <div className="absolute -left-6 top-6 h-24 w-24 rounded-full bg-sage/70 blur-2xl" />
-              <div className="absolute -right-4 bottom-4 h-28 w-28 rounded-full bg-brand/15 blur-2xl" />
+              <div className="absolute -left-6 top-6 h-24 w-24 rounded-full bg-soft blur-2xl" />
+              <div className="absolute -right-4 bottom-4 h-28 w-28 rounded-full bg-brand/10 blur-2xl" />
               <div className="card relative rounded-3xl p-6">
                 <h3 className="font-display text-2xl font-bold">Find me online</h3>
                 <div className="mt-5 space-y-3">
@@ -50,9 +57,9 @@ export function Contact() {
                     <a
                       key={link.label}
                       href={link.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group flex items-center gap-4 rounded-2xl border border-brand/10 bg-white p-4 transition hover:translate-x-1 hover:border-brand"
+                      target={link.external ? '_blank' : undefined}
+                      rel={link.external ? 'noreferrer' : undefined}
+                      className="group flex items-center gap-4 rounded-2xl border border-line bg-white p-4 transition hover:translate-x-1 hover:border-brand"
                     >
                       <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-brandDark text-sm font-bold text-white shadow-md">
                         {link.mark}
@@ -61,9 +68,9 @@ export function Contact() {
                         <span className="block text-[11px] font-semibold uppercase tracking-wider text-brand">
                           {link.label}
                         </span>
-                        <span className="block truncate text-sm text-ink/75">{link.value}</span>
+                        <span className="block break-all text-sm text-ink/75">{link.value}</span>
                       </span>
-                      <span className="text-brand">↗</span>
+                      <span className="text-brand">{link.external ? '↗' : '→'}</span>
                     </a>
                   ))}
                 </div>

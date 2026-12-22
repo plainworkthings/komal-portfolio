@@ -15,8 +15,8 @@ export function WebConcepts() {
             <Reveal key={item.title} delay={index * 0.08}>
               <article className="card group overflow-hidden rounded-3xl transition hover:-translate-y-1 hover:shadow-lg">
                 <div className="flex items-center gap-2 border-b border-brand/10 bg-white px-4 py-3">
-                  <span className="h-2.5 w-2.5 rounded-full bg-lilac" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-sage" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-stone-300" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-stone-400" />
                   <span className="h-2.5 w-2.5 rounded-full bg-brand" />
                   <span className="ml-2 truncate rounded-full bg-soft px-3 py-1 text-[11px] text-ink/60">
                     {item.url}

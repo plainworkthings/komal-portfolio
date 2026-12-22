@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CorelDRAW">
+  <defs>
+    <linearGradient id="corelBalloon" x1="16" y1="4" x2="50" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6FCB62"/>
+      <stop offset="0.45" stop-color="#52B043"/>
+      <stop offset="1" stop-color="#2F8537"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#corelBalloon)" d="M32 3.5c-12.2 0-21.5 9.2-21.5 21.2 0 9.4 5.8 16.6 13.2 19.6L21.2 52.8h21.6l-2.5-8.5C47.7 41.3 53.5 34.1 53.5 24.7 53.5 12.7 44.2 3.5 32 3.5Z"/>
+  <path fill="none" stroke="#F4FFF2" stroke-width="1.7" stroke-linecap="round" d="M32 5.2c-2.4 6.4-2.4 14.8 0 22.4"/>
+  <path fill="none" stroke="#F4FFF2" stroke-width="1.7" stroke-linecap="round" d="M21.2 8.8c-4.2 4.2-6.4 9.6-6.4 15.6"/>
+  <path fill="none" stroke="#F4FFF2" stroke-width="1.7" stroke-linecap="round" d="M42.8 8.8c4.2 4.2 6.4 9.6 6.4 15.6"/>
+  <path fill="none" stroke="#E7F8E4" stroke-width="1.5" d="M13.8 27.6c5.4 2.2 11.4 3.3 18.2 3.3s12.8-1.1 18.2-3.3"/>
+  <path fill="none" stroke="#2F8537" stroke-width="1.6" stroke-linecap="round" d="M25.2 44.8 22.6 52.2M38.8 44.8l2.6 7.4"/>
+  <path fill="#246B2C" d="M22.4 51.6h19.2c.8 0 1.4.7 1.2 1.5l-.8 3.4c-.2.8-.9 1.4-1.7 1.4H23.7c-.8 0-1.5-.6-1.7-1.4l-.8-3.4c-.2-.8.4-1.5 1.2-1.5Z"/>
+  <path fill="#F4FFF2" d="M26.2 54.2h11.6v1.5H26.2z"/>
+</svg>

@@ -57,10 +57,12 @@ function WordReveal({ text }: { text: string }) {
 }
 
 const tools: { id: ToolLogoId; label: string; className: string }[] = [
-  { id: 'figma', label: 'Figma', className: 'right-[18%] top-[12%]' },
-  { id: 'photoshop', label: 'Photoshop', className: 'right-[2%] top-[38%]' },
-  { id: 'illustrator', label: 'Illustrator', className: 'right-[22%] bottom-[18%]' },
-  { id: 'jitter', label: 'Jitter', className: 'left-[8%] top-[34%]' },
+  { id: 'figma', label: 'Figma', className: 'right-[28%] top-[2%] md:right-[36%] md:top-[1%]' },
+  { id: 'canva', label: 'Canva', className: 'right-[2%] top-[20%] md:right-0 md:top-[18%]' },
+  { id: 'photoshop', label: 'Photoshop', className: 'right-[1%] top-[48%] md:-right-1 md:top-[46%]' },
+  { id: 'illustrator', label: 'Illustrator', className: 'right-[18%] bottom-[18%] md:right-[20%] md:bottom-[16%]' },
+  { id: 'coreldraw', label: 'CorelDRAW', className: 'right-[8%] -bottom-2 md:right-[24%] md:-bottom-1' },
+  { id: 'jitter', label: 'Jitter', className: 'left-[1%] top-[30%] md:left-[2%] md:top-[28%]' },
 ]
 
 export function Hero() {
@@ -83,7 +85,7 @@ export function Hero() {
         <div
           className="absolute bottom-16 left-10 hidden h-28 w-28 opacity-40 md:block"
           style={{
-            backgroundImage: 'radial-gradient(#6D28D9 1.2px, transparent 1.2px)',
+            backgroundImage: 'radial-gradient(#27272A 1.2px, transparent 1.2px)',
             backgroundSize: '12px 12px',
           }}
         />
@@ -123,7 +125,7 @@ export function Hero() {
         </div>
 
         <div className="relative mx-auto h-[34rem] w-full max-w-xl overflow-hidden md:h-[36rem] md:overflow-visible">
-          <div className="absolute -right-10 top-4 h-[20rem] w-[20rem] rounded-full bg-gradient-to-br from-[#7C3AED] to-brandDark md:-right-36 md:h-[30rem] md:w-[30rem]" />
+          <div className="absolute -right-10 top-4 h-[20rem] w-[20rem] rounded-full bg-gradient-to-br from-[#3F3F46] to-brandDark md:-right-36 md:h-[30rem] md:w-[30rem]" />
           <div className="absolute -right-4 top-14 h-[16rem] w-[16rem] rounded-full border border-white/25 md:-right-24 md:h-[24rem] md:w-[24rem]" />
           <div className="spin-slow absolute right-2 top-20 h-[14rem] w-[14rem] rounded-full border border-dashed border-white/50 md:-right-16 md:h-[21rem] md:w-[21rem]" />
           <div

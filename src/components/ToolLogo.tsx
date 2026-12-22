@@ -5,6 +5,8 @@ const logos = {
   photoshop: asset('images/logos/photoshop.svg'),
   illustrator: asset('images/logos/illustrator.svg'),
   jitter: asset('images/logos/jitter.svg'),
+  coreldraw: asset('images/logos/coreldraw.svg'),
+  canva: asset('images/logos/canva.svg'),
 } as const
 
 export type ToolLogoId = keyof typeof logos
