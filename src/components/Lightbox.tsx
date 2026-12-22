@@ -76,13 +76,21 @@ export function Lightbox({ project, index, onClose, onPrev, onNext, onSelect }: 
             <img
               src={project.images[index]}
               alt={`${project.title} preview ${index + 1}`}
-              className="max-h-[70vh] w-auto max-w-full rounded-xl object-contain"
+              className="h-auto max-h-[62vh] w-auto max-w-full rounded-xl object-contain"
             />
             <p className="mt-4 text-sm text-white/70">
               {index + 1} / {project.images.length}
             </p>
-            <h3 className="mt-2 text-center font-display text-2xl text-white">{project.title}</h3>
-            <p className="mt-2 max-w-2xl text-center text-sm text-white/70">{project.description}</p>
+            <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-white/60">{project.category}</p>
+            <h3 className="mt-1 text-center font-display text-2xl text-white">{project.title}</h3>
+            <p className="mt-2 max-w-2xl text-center text-sm leading-6 text-white/70">{project.description}</p>
+            <div className="mt-3 flex max-w-2xl flex-wrap justify-center gap-2">
+              {[...(project.tools ?? []), ...project.tags].map((tag) => (
+                <span key={tag} className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] text-white/80">
+                  {tag}
+                </span>
+              ))}
+            </div>
             <a
               href={project.href}
               target="_blank"
@@ -104,7 +112,7 @@ export function Lightbox({ project, index, onClose, onPrev, onNext, onSelect }: 
                     <img
                       src={src}
                       alt=""
-                      className={`h-14 w-20 rounded-md object-cover ${
+                      className={`h-14 w-20 rounded-md object-contain bg-black/40 ${
                         imageIndex === index ? 'ring-2 ring-white' : 'opacity-70'
                       }`}
                     />

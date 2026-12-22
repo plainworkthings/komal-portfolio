@@ -41,14 +41,16 @@ export function WorkGallery() {
       <div className="relative mx-auto max-w-site px-5">
         <SectionHeading title="Featured Work" subtitle="Click any project to view it in full." />
 
-        <div className="mb-8 flex flex-wrap justify-center gap-2">
+        <div className="mb-8 flex flex-wrap gap-2">
           {workFilters.map((item) => (
             <button
               key={item}
               type="button"
               onClick={() => setFilter(item)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition ${
-                filter === item ? 'bg-brand text-white' : 'bg-white text-ink/70 ring-1 ring-brand/10 hover:text-brand'
+              className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
+                filter === item
+                  ? 'bg-brand text-white'
+                  : 'border border-ink/15 bg-white text-ink/80 hover:border-brand hover:text-brand'
               }`}
             >
               {item}
@@ -66,7 +68,8 @@ export function WorkGallery() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                className="card group overflow-hidden rounded-3xl text-left transition hover:-translate-y-1"
+                whileHover={{ y: -6 }}
+                className="card group overflow-hidden rounded-2xl text-left"
                 onClick={() => openProject(project)}
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
@@ -75,30 +78,13 @@ export function WorkGallery() {
                     alt={project.title}
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-brand opacity-0 transition group-hover:opacity-100">
+                  <span className="absolute bottom-3 right-3 rounded-full bg-ink/70 px-3 py-1 text-xs text-white opacity-0 transition group-hover:opacity-100">
                     View ↗
                   </span>
                 </div>
-                <div className="p-5">
+                <div className="p-4">
                   <p className="text-xs font-semibold uppercase tracking-wider text-brand">{project.category}</p>
-                  <h3 className="mt-2 font-display text-xl font-bold">{project.title}</h3>
-                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-body">{project.description}</p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span key={tag} className="rounded-full bg-soft px-2.5 py-1 text-[11px] text-brandDark">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  <a
-                    href={project.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-4 inline-flex text-sm font-semibold text-brand hover:underline"
-                    onClick={(event) => event.stopPropagation()}
-                  >
-                    Behance ↗
-                  </a>
+                  <h3 className="mt-1 font-display text-lg font-bold leading-snug">{project.title}</h3>
                 </div>
               </motion.button>
             ))}

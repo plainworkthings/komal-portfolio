@@ -26,15 +26,20 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
 export function SectionHeading({
   title,
   subtitle,
+  align = 'left',
 }: {
   title: string
   subtitle?: string
+  align?: 'left' | 'center'
 }) {
+  const centered = align === 'center'
   return (
-    <Reveal className="mb-10 text-center">
+    <Reveal className={`mb-8 ${centered ? 'text-center' : 'text-left'}`}>
       <h2 className="font-display text-4xl font-bold text-ink md:text-5xl">{title}</h2>
-      <span className="mx-auto mt-3 block h-1 w-16 rounded-full bg-brand" />
-      {subtitle ? <p className="mx-auto mt-4 max-w-2xl text-body">{subtitle}</p> : null}
+      <span className={`mt-3 block h-1 w-10 rounded-full bg-brand ${centered ? 'mx-auto' : ''}`} />
+      {subtitle ? (
+        <p className={`mt-4 max-w-2xl text-body ${centered ? 'mx-auto' : ''}`}>{subtitle}</p>
+      ) : null}
     </Reveal>
   )
 }
