@@ -4,36 +4,114 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 96px;
   overflow-x: hidden;
 }
 
 body {
   margin: 0;
   overflow-x: hidden;
-  color: #52525b;
-  background: #ffffff;
-  font-family: Inter, sans-serif;
-  font-feature-settings: 'tnum' 1;
+  color: #554d66;
+  background: radial-gradient(900px 500px at 100% 0, rgba(124, 58, 237, 0.08) 0, transparent 60%), #faf8ff;
+  font-family: Poppins, Arial, sans-serif;
 }
 
 h1,
 h2,
 h3,
 h4 {
-  font-family: 'Plus Jakarta Sans', Inter, sans-serif;
-  letter-spacing: -0.03em;
-  color: #09090b;
+  color: #1b1626;
 }
 
 .card {
   background: #fff;
-  border: 1px solid #e4e4e7;
-  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
+  border: 1px solid rgba(109, 40, 217, 0.1);
+  box-shadow: 0 12px 32px rgba(76, 29, 149, 0.07);
+}
+
+.shine {
+  background: linear-gradient(90deg, #4c1d95, #7c3aed, #6d28d9, #4c1d95);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position: 200%;
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.floaty {
+  animation: floaty 4.5s ease-in-out infinite;
+}
+
+.bob {
+  animation: bob 3.2s ease-in-out infinite;
+}
+
+.spin-slow {
+  animation: spin-slow 28s linear infinite;
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+.cursor-blink {
+  animation: pulse-dot 1s steps(1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .shine,
+  .floaty,
+  .bob,
+  .spin-slow,
+  .pulse-dot,
+  .cursor-blink {
+    animation: none;
   }
 }

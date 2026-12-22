@@ -1,6 +1,6 @@
 export function Footer() {
   return (
-    <footer className="border-t border-line px-5 py-6 text-center text-xs text-muted sm:text-sm">
+    <footer className="border-t border-brand/10 py-8 text-center text-sm text-body">
       © 2026 Komal Raghorte · Graphics Designer | UI/UX Designer
     </footer>
   )
