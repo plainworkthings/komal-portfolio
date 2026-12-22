@@ -1,0 +1,77 @@
+import { profile } from '../data'
+import { Reveal, SectionDecor, SectionHeading } from './Reveal'
+
+const links = [
+  {
+    label: 'LinkedIn',
+    value: 'linkedin.com/in/komal-raghorte-69a35b1a4',
+    href: profile.linkedin,
+    mark: 'in',
+  },
+  {
+    label: 'Behance',
+    value: 'behance.net/komalraghorte',
+    href: profile.behance,
+    mark: 'Be',
+  },
+]
+
+export function Contact() {
+  return (
+    <section id="contact" className="relative py-20">
+      <SectionDecor glyphs={['✉', '@', '✦']} />
+      <div className="relative mx-auto max-w-site px-5">
+        <SectionHeading title="Let's Connect" subtitle="Open to full-time roles and freelance design work." />
+        <div className="grid min-w-0 items-center gap-10 lg:grid-cols-2">
+          <Reveal className="min-w-0">
+            <p className="w-full max-w-xl leading-8 text-ink/75">
+              I am available for full-time and freelance opportunities in graphic design and UI/UX. If you
+              would like to collaborate on mobile visuals, website concepts, or product interfaces, reach
+              out on LinkedIn or Behance.
+            </p>
+            <a
+              href={profile.behance}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-6 inline-flex rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition hover:bg-brandDark"
+            >
+              View Behance Profile ↗
+            </a>
+          </Reveal>
+
+          <Reveal className="min-w-0">
+            <div className="relative min-w-0">
+              <div className="absolute -left-6 top-6 h-24 w-24 rounded-full bg-blush/40 blur-2xl" />
+              <div className="absolute -right-4 bottom-4 h-28 w-28 rounded-full bg-brand/15 blur-2xl" />
+              <div className="card relative rounded-3xl p-6">
+                <h3 className="font-display text-2xl font-bold">Find me online</h3>
+                <div className="mt-5 space-y-3">
+                  {links.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group flex items-center gap-4 rounded-2xl border border-ink/10 bg-white p-4 transition hover:translate-x-1 hover:border-brand"
+                    >
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-brandDark text-sm font-bold text-white shadow-md">
+                        {link.mark}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[11px] font-semibold uppercase tracking-wider text-brand">
+                          {link.label}
+                        </span>
+                        <span className="block truncate text-sm text-ink/75">{link.value}</span>
+                      </span>
+                      <span className="text-brand">↗</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  )
+}
