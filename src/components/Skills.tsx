@@ -1,43 +1,36 @@
 import { skillGroups } from '../data'
-import { Reveal, SectionDecor, SectionHeading } from './Reveal'
-import { ToolLogo } from './ToolLogo'
+import { Reveal, SectionHeading } from './Reveal'
+import { ToolLogo, type ToolLogoId } from './ToolLogo'
+
+const tools: { name: string; logo: ToolLogoId }[] = skillGroups.flatMap((group) => [...group.tools])
+const capabilities = skillGroups.flatMap((group) => group.skills)
 
 export function Skills() {
   return (
-    <section id="skills" className="relative py-20">
-      <SectionDecor glyphs={['✦', 'Aa', '○']} />
-      <div className="relative mx-auto max-w-site px-5">
+    <section id="skills" className="border-y border-line bg-wash py-20">
+      <div className="mx-auto max-w-site px-5">
         <SectionHeading
-          title="Skills & Tools"
-          subtitle="The tools and craft I use across UI/UX, visual design, and motion."
+          eyebrow="Toolkit"
+          title="Software and craft"
+          subtitle="The four tools used across interface, visual, and motion work."
         />
-        <div className="grid gap-6 lg:grid-cols-3">
-          {skillGroups.map((group, groupIndex) => (
-            <Reveal key={group.title} delay={groupIndex * 0.08}>
-              <article className="card h-full rounded-3xl p-6">
-                <h3 className="font-display text-2xl font-bold">{group.title}</h3>
-                <div className="mt-6 flex flex-wrap gap-4">
-                  {group.tools.map((tool, index) => (
-                    <div key={tool.name} className="w-[4.75rem] text-center">
-                      <div
-                        className="bob mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-md ring-1 ring-ink/5"
-                        style={{ animationDelay: `${index * 0.15}s` }}
-                      >
-                        <ToolLogo id={tool.logo} name={tool.name} className="h-10 w-10" />
-                      </div>
-                      <p className="mt-2 text-xs text-ink/70">{tool.name}</p>
-                    </div>
-                  ))}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {tools.map((tool, index) => (
+            <Reveal key={tool.name} delay={index * 0.04}>
+              <article className="rounded-2xl border border-zinc-200 bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-lift">
+                <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-line bg-white">
+                  <ToolLogo id={tool.logo} name={tool.name} className="h-9 w-9" />
                 </div>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {group.skills.map((skill) => (
-                    <span key={skill} className="rounded-full bg-soft px-3 py-1 text-xs font-medium text-brandDark">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+                <h3 className="mt-4 font-display text-base font-semibold tracking-tight text-ink">{tool.name}</h3>
               </article>
             </Reveal>
+          ))}
+        </div>
+        <div className="mt-8 flex flex-wrap gap-2">
+          {capabilities.map((skill) => (
+            <span key={skill} className="rounded-full border border-line bg-white px-3 py-1.5 text-sm text-body">
+              {skill}
+            </span>
           ))}
         </div>
       </div>

@@ -13,10 +13,10 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 28 }}
+      initial={reduce ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.55, delay, ease: 'easeOut' }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.4, delay, ease: 'easeOut' }}
     >
       {children}
     </motion.div>
@@ -24,36 +24,21 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
 }
 
 export function SectionHeading({
+  eyebrow,
   title,
   subtitle,
+  className = 'mb-10',
 }: {
+  eyebrow: string
   title: string
   subtitle?: string
+  className?: string
 }) {
   return (
-    <Reveal className="mb-10 text-center">
-      <h2 className="font-display text-4xl font-bold text-ink md:text-5xl">{title}</h2>
-      <span className="mx-auto mt-3 block h-1 w-16 rounded-full bg-brand" />
-      {subtitle ? <p className="mx-auto mt-4 max-w-2xl text-ink/65">{subtitle}</p> : null}
+    <Reveal className={`${className} max-w-2xl`}>
+      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{eyebrow}</p>
+      <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink md:text-4xl">{title}</h2>
+      {subtitle ? <p className="mt-3 text-base leading-7 text-body">{subtitle}</p> : null}
     </Reveal>
-  )
-}
-
-export function SectionDecor({ glyphs }: { glyphs: string[] }) {
-  return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-      {glyphs.map((glyph, index) => (
-        <span
-          key={`${glyph}-${index}`}
-          className="absolute font-display text-5xl font-bold text-brand/15 md:text-7xl"
-          style={{
-            top: `${12 + ((index * 23) % 70)}%`,
-            left: `${8 + ((index * 31) % 80)}%`,
-          }}
-        >
-          {glyph}
-        </span>
-      ))}
-    </div>
   )
 }
