@@ -11,19 +11,19 @@ html {
 body {
   margin: 0;
   overflow-x: hidden;
-  color: #1f1a1a;
-  background: radial-gradient(900px 500px at 100% 0, #fdeceb 0, transparent 60%), #fffaf6;
+  color: #17201e;
+  background: radial-gradient(900px 500px at 100% 0, #e6f4f0 0, transparent 60%), #f7faf9;
   font-family: Poppins, Arial, sans-serif;
 }
 
 .card {
   background: #fff;
-  border: 1px solid rgba(31, 26, 26, 0.08);
-  box-shadow: 0 8px 30px rgba(212, 32, 44, 0.06);
+  border: 1px solid rgba(23, 32, 30, 0.08);
+  box-shadow: 0 8px 30px rgba(15, 107, 91, 0.08);
 }
 
 .shine {
-  background: linear-gradient(90deg, #d4202c, #ff6b73, #d4202c);
+  background: linear-gradient(90deg, #0f6b5b, #c89b54, #0f6b5b);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;

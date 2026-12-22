@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { heroStats, profile, roles } from '../data'
+import { ToolLogo, type ToolLogoId } from './ToolLogo'
 
 function Typewriter() {
   const [index, setIndex] = useState(0)
@@ -55,11 +56,11 @@ function WordReveal({ text }: { text: string }) {
   )
 }
 
-const tools = [
-  { label: 'Figma', className: 'right-[18%] top-[12%]' },
-  { label: 'Ps', className: 'right-[2%] top-[38%]' },
-  { label: 'Ai', className: 'right-[22%] bottom-[18%]' },
-  { label: 'Jitter', className: 'left-[8%] top-[34%]' },
+const tools: { id: ToolLogoId; label: string; className: string }[] = [
+  { id: 'figma', label: 'Figma', className: 'right-[18%] top-[12%]' },
+  { id: 'photoshop', label: 'Photoshop', className: 'right-[2%] top-[38%]' },
+  { id: 'illustrator', label: 'Illustrator', className: 'right-[22%] bottom-[18%]' },
+  { id: 'jitter', label: 'Jitter', className: 'left-[8%] top-[34%]' },
 ]
 
 export function Hero() {
@@ -82,7 +83,7 @@ export function Hero() {
         <div
           className="absolute bottom-16 left-10 hidden h-28 w-28 opacity-40 md:block"
           style={{
-            backgroundImage: 'radial-gradient(#d4202c 1.2px, transparent 1.2px)',
+            backgroundImage: 'radial-gradient(#0f6b5b 1.2px, transparent 1.2px)',
             backgroundSize: '12px 12px',
           }}
         />
@@ -122,7 +123,7 @@ export function Hero() {
         </div>
 
         <div className="relative mx-auto h-[34rem] w-full max-w-xl overflow-hidden md:h-[36rem] md:overflow-visible">
-          <div className="absolute -right-10 top-4 h-[20rem] w-[20rem] rounded-full bg-gradient-to-br from-[#e8404c] to-brandDark md:-right-36 md:h-[30rem] md:w-[30rem]" />
+          <div className="absolute -right-10 top-4 h-[20rem] w-[20rem] rounded-full bg-gradient-to-br from-[#1a8a74] to-brandDark md:-right-36 md:h-[30rem] md:w-[30rem]" />
           <div className="absolute -right-4 top-14 h-[16rem] w-[16rem] rounded-full border border-white/25 md:-right-24 md:h-[24rem] md:w-[24rem]" />
           <div className="spin-slow absolute right-2 top-20 h-[14rem] w-[14rem] rounded-full border border-dashed border-white/50 md:-right-16 md:h-[21rem] md:w-[21rem]" />
           <div
@@ -135,10 +136,11 @@ export function Hero() {
 
           {tools.map((tool) => (
             <div
-              key={tool.label}
-              className={`bob absolute z-20 flex h-12 min-w-12 items-center justify-center rounded-2xl bg-white px-2 text-xs font-bold text-brand shadow-lg ${tool.className}`}
+              key={tool.id}
+              className={`bob absolute z-20 flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-lg ${tool.className}`}
+              title={tool.label}
             >
-              {tool.label}
+              <ToolLogo id={tool.id} name={tool.label} className="h-8 w-8" />
             </div>
           ))}
 
