@@ -68,7 +68,16 @@ export function Contact() {
                         <span className="block text-[11px] font-semibold uppercase tracking-wider text-brand">
                           {link.label}
                         </span>
-                        <span className="block break-all text-sm text-ink/75">{link.value}</span>
+                        <span className="block break-words text-sm text-ink/75">
+                          {link.label === 'Email' ? (
+                            <>
+                              komalraghorte00@<wbr />
+                              gmail.com
+                            </>
+                          ) : (
+                            link.value
+                          )}
+                        </span>
                       </span>
                       <span className="text-brand">{link.external ? '↗' : '→'}</span>
                     </a>
