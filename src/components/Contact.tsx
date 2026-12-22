@@ -41,7 +41,7 @@ export function Contact() {
 
           <Reveal className="min-w-0">
             <div className="relative min-w-0">
-              <div className="absolute -left-6 top-6 h-24 w-24 rounded-full bg-blush/40 blur-2xl" />
+              <div className="absolute -left-6 top-6 h-24 w-24 rounded-full bg-sage/70 blur-2xl" />
               <div className="absolute -right-4 bottom-4 h-28 w-28 rounded-full bg-brand/15 blur-2xl" />
               <div className="card relative rounded-3xl p-6">
                 <h3 className="font-display text-2xl font-bold">Find me online</h3>

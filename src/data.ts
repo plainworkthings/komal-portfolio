@@ -113,10 +113,21 @@ export const caseStudy = {
   summary:
     'A mental health and journaling app designed to support emotional well-being through mindful tools and a nurturing, low-pressure experience.',
   behance: 'https://www.behance.net/gallery/242372015/Calm-Companion-UX-Case-Study',
-  phones: [
-    asset('images/projects/calm-ios-0.webp'),
-    asset('images/projects/calm-android-0.webp'),
-    asset('images/covers/calm-companion-android.png'),
+  screens: [
+    { src: asset('images/case-study/phones/ios-home.webp'), label: 'iOS home', platform: 'iOS' },
+    { src: asset('images/case-study/phones/android-relief.webp'), label: 'Android relief bundle', platform: 'Android' },
+    { src: asset('images/case-study/phones/android-mood.webp'), label: 'Android mood check-in', platform: 'Android' },
+    { src: asset('images/case-study/phones/android-sos.webp'), label: 'Android Quick Chat', platform: 'Android' },
+    { src: asset('images/case-study/phones/android-community.webp'), label: 'Android community', platform: 'Android' },
+    { src: asset('images/case-study/phones/ios-profile.webp'), label: 'iOS profile', platform: 'iOS' },
+    { src: asset('images/case-study/phones/ios-growth.webp'), label: 'iOS growth', platform: 'iOS' },
+    { src: asset('images/case-study/phones/android-home.webp'), label: 'Android homepage', platform: 'Android' },
+  ],
+  boards: [
+    { src: asset('images/case-study/boards/ios-tab-bar.webp'), label: 'iOS tab bar presentation' },
+    { src: asset('images/case-study/boards/android-homepage.webp'), label: 'Android homepage presentation' },
+    { src: asset('images/case-study/boards/android-screens.webp'), label: 'Android key screens' },
+    { src: asset('images/case-study/cc_12.webp'), label: 'High-fidelity wireframes' },
   ],
   gallery: Array.from({ length: 15 }, (_, i) =>
     asset(`images/case-study/cc_${String(i).padStart(2, '0')}.webp`),
@@ -242,36 +253,21 @@ export const webConcepts = [
 export const skillGroups = [
   {
     title: 'UI/UX & Prototyping',
-    tools: [
-      { name: 'Figma', mark: 'Fg' },
-      { name: 'User Flows', mark: 'Uf' },
-      { name: 'Wireframing', mark: 'Wf' },
-      { name: 'Prototyping', mark: 'Pt' },
-      { name: 'UX Research', mark: 'Rx' },
-      { name: 'Usability', mark: 'Ut' },
-    ],
+    tools: [{ name: 'Figma', logo: 'figma' as const }],
+    skills: ['User Flows', 'Wireframing', 'Prototyping', 'UX Research', 'Usability'],
   },
   {
     title: 'Visual & Brand Design',
     tools: [
-      { name: 'Photoshop', mark: 'Ps' },
-      { name: 'Illustrator', mark: 'Ai' },
-      { name: 'Social Creatives', mark: 'Sm' },
-      { name: 'Brand Visuals', mark: 'Bv' },
-      { name: 'Typography', mark: 'Ty' },
-      { name: 'Layout', mark: 'Ly' },
+      { name: 'Photoshop', logo: 'photoshop' as const },
+      { name: 'Illustrator', logo: 'illustrator' as const },
     ],
+    skills: ['Social Creatives', 'Brand Visuals', 'Typography', 'Layout'],
   },
   {
     title: 'Motion & Production',
-    tools: [
-      { name: 'Jitter', mark: 'Jt' },
-      { name: 'App Icons', mark: 'Ic' },
-      { name: 'Stickers', mark: 'St' },
-      { name: 'Theme Visuals', mark: 'Th' },
-      { name: 'Presentations', mark: 'Pr' },
-      { name: 'Mobile UI', mark: 'Ui' },
-    ],
+    tools: [{ name: 'Jitter', logo: 'jitter' as const }],
+    skills: ['App Icons', 'Stickers', 'Theme Visuals', 'Presentations', 'Mobile UI'],
   },
 ]
 
