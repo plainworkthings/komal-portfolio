@@ -1,145 +1,116 @@
-import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
 import { caseStudy } from '../data'
-import { Reveal, SectionDecor, SectionHeading } from './Reveal'
+import { Reveal, SectionHeading } from './Reveal'
 
 export function CaseStudy() {
   const [open, setOpen] = useState('01')
   const [screenIndex, setScreenIndex] = useState(0)
   const [boardIndex, setBoardIndex] = useState(0)
-  const featured = [
-    caseStudy.screens[screenIndex],
-    caseStudy.screens[(screenIndex + 1) % caseStudy.screens.length],
-    caseStudy.screens[(screenIndex + 2) % caseStudy.screens.length],
-  ]
+  const screen = caseStudy.screens[screenIndex]
+  const board = caseStudy.boards[boardIndex]
 
   return (
-    <section id="case-study" className="relative py-20">
-      <SectionDecor glyphs={['UX', '✦', '○']} />
-      <div className="relative mx-auto max-w-site px-5">
+    <section id="case-study" className="border-y border-line bg-wash py-20">
+      <div className="mx-auto max-w-site px-5">
         <SectionHeading
-          title="Featured UX Case Study"
-          subtitle="Not just final screens — the full thinking, from problem to outcome."
+          eyebrow="Case Study"
+          title="Calm Companion"
+          subtitle={caseStudy.summary}
         />
 
-        <Reveal>
-          <div className="card grid min-w-0 overflow-hidden rounded-3xl lg:grid-cols-2">
-            <div className="min-w-0 bg-soft/60 p-6 md:p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">{caseStudy.kicker}</p>
-              <h3 className="mt-3 font-display text-3xl font-bold md:text-4xl">{caseStudy.title}</h3>
-              <p className="mt-3 text-ink/70">{caseStudy.summary}</p>
-
-              <div className="mt-8 flex items-end justify-center gap-3 sm:gap-4">
-                {featured.map((screen, index) => (
-                  <figure
-                    key={`${screen.src}-${index}`}
-                    className={`min-w-0 ${index === 1 ? 'w-[38%] max-w-[11.5rem]' : 'w-[28%] max-w-[8.5rem]'}`}
-                  >
-                    <img
-                      src={screen.src}
-                      alt={`Calm Companion ${screen.label}`}
-                      className="h-auto w-full object-contain drop-shadow-xl"
-                    />
-                    <figcaption className="mt-2 text-center text-[11px] font-medium text-ink/60">
-                      {screen.platform}
-                    </figcaption>
-                  </figure>
-                ))}
+        <div className="grid items-start gap-8 lg:grid-cols-2">
+          <Reveal>
+            <div className="rounded-2xl border border-line bg-white p-5 md:p-6">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-sm font-medium text-ink">{screen.label}</p>
+                <p className="text-xs uppercase tracking-[0.14em] text-muted">{screen.platform}</p>
               </div>
-
-              <div className="mt-5 flex gap-2 overflow-x-auto pb-1">
-                {caseStudy.screens.map((screen, index) => (
-                  <button
-                    key={screen.src}
-                    type="button"
-                    onClick={() => setScreenIndex(index)}
-                    className={`shrink-0 rounded-xl bg-white p-1 shadow-sm ring-1 ${
-                      index === screenIndex ? 'ring-brand' : 'ring-ink/10'
-                    }`}
-                    aria-label={`Show ${screen.label}`}
-                    aria-pressed={index === screenIndex}
-                  >
-                    <img src={screen.src} alt="" className="h-16 w-auto object-contain" />
-                  </button>
-                ))}
-              </div>
-
-              <div className="mt-6 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-ink/10">
+              <div className="mt-5 flex justify-center rounded-2xl bg-mist px-6 py-8">
                 <img
-                  src={caseStudy.boards[boardIndex].src}
-                  alt={caseStudy.boards[boardIndex].label}
-                  className="mx-auto max-h-[28rem] w-full object-contain"
+                  src={screen.src}
+                  alt={`Calm Companion ${screen.label}`}
+                  className="max-h-[32rem] w-auto max-w-full object-contain"
                 />
               </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {caseStudy.boards.map((board, index) => (
+              <div className="mt-4 flex gap-2 overflow-x-auto pb-1">
+                {caseStudy.screens.map((item, index) => (
                   <button
-                    key={board.src}
+                    key={item.src}
                     type="button"
-                    onClick={() => setBoardIndex(index)}
-                    className={`rounded-full px-3 py-1 text-[11px] font-medium ${
-                      index === boardIndex ? 'bg-brand text-white' : 'bg-white text-ink/70 ring-1 ring-ink/10'
+                    onClick={() => setScreenIndex(index)}
+                    className={`shrink-0 rounded-xl border bg-white p-1 ${
+                      index === screenIndex ? 'border-ink' : 'border-line'
                     }`}
+                    aria-label={`Show ${item.label}`}
+                    aria-pressed={index === screenIndex}
                   >
-                    {board.label}
+                    <img src={item.src} alt="" className="h-16 w-auto object-contain" />
                   </button>
                 ))}
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href={caseStudy.behance}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brandDark"
-                >
-                  Behance Case Study ↗
-                </a>
+              <div className="mt-6 overflow-hidden rounded-2xl border border-line bg-mist">
+                <img src={board.src} alt={board.label} className="mx-auto max-h-[28rem] w-full object-contain" />
               </div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {caseStudy.boards.map((item, index) => (
+                  <button
+                    key={item.src}
+                    type="button"
+                    onClick={() => setBoardIndex(index)}
+                    className={`rounded-full px-3 py-1.5 text-xs font-medium ${
+                      index === boardIndex ? 'bg-ink text-white' : 'border border-line bg-white text-body'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+              <a
+                href={caseStudy.behance}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex text-sm font-medium text-accent hover:text-accentDark"
+              >
+                View case study on Behance ↗
+              </a>
             </div>
+          </Reveal>
 
-            <div className="min-w-0 p-4 md:p-6">
+          <Reveal delay={0.05}>
+            <div className="rounded-2xl border border-line bg-white">
               {caseStudy.accordion.map((item) => {
                 const isOpen = open === item.id
                 return (
-                  <div key={item.id} className="border-b border-ink/10 last:border-b-0">
+                  <div key={item.id} className="border-b border-line last:border-b-0">
                     <button
                       type="button"
-                      className="flex w-full items-center justify-between gap-4 py-4 text-left"
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
                       onClick={() => setOpen(isOpen ? '' : item.id)}
                       aria-expanded={isOpen}
                     >
-                      <span className="flex items-center gap-3">
-                        <span className="font-display text-lg font-bold text-brand">{item.id}</span>
-                        <span className="font-semibold">{item.title}</span>
+                      <span className="flex items-baseline gap-3">
+                        <span className="text-xs font-semibold tracking-[0.14em] text-muted">{item.id}</span>
+                        <span className="font-display text-base font-semibold tracking-tight text-ink">{item.title}</span>
                       </span>
-                      <span className="text-xl text-brand">{isOpen ? '−' : '+'}</span>
+                      <span className="text-lg text-muted">{isOpen ? '−' : '+'}</span>
                     </button>
-                    <AnimatePresence initial={false}>
-                      {isOpen ? (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          className="overflow-hidden"
-                        >
-                          <div className="pb-4 pl-10 text-sm leading-7 text-ink/70">
-                            <p>{item.body}</p>
-                            <ul className="mt-3 space-y-1">
-                              {item.points.map((point) => (
-                                <li key={point}>✦ {point}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        </motion.div>
-                      ) : null}
-                    </AnimatePresence>
+                    {isOpen ? (
+                      <div className="px-5 pb-5 text-sm leading-7 text-body">
+                        <p>{item.body}</p>
+                        <ul className="mt-3 space-y-1 text-body">
+                          {item.points.map((point) => (
+                            <li key={point}>{point}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
                   </div>
                 )
               })}
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </div>
     </section>
   )

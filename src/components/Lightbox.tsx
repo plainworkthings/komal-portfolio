@@ -32,7 +32,7 @@ export function Lightbox({ project, index, onClose, onPrev, onNext, onSelect }: 
     <AnimatePresence>
       {project ? (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-zinc-950/90 p-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -81,13 +81,13 @@ export function Lightbox({ project, index, onClose, onPrev, onNext, onSelect }: 
             <p className="mt-4 text-sm text-white/70">
               {index + 1} / {project.images.length}
             </p>
-            <h3 className="mt-2 text-center font-display text-2xl text-white">{project.title}</h3>
+            <h3 className="mt-2 text-center font-display text-2xl font-semibold tracking-tight text-white">{project.title}</h3>
             <p className="mt-2 max-w-2xl text-center text-sm text-white/70">{project.description}</p>
             <a
               href={project.href}
               target="_blank"
               rel="noreferrer"
-              className="mt-3 text-sm font-semibold text-gold hover:underline"
+              className="mt-3 text-sm font-medium text-white hover:underline"
             >
               View on Behance ↗
             </a>

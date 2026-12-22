@@ -11,28 +11,17 @@ export const profile = {
 }
 
 export const navItems = [
-  { id: 'top', label: 'Home' },
+  { id: 'work', label: 'Work' },
+  { id: 'case-study', label: 'Case Study' },
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
-  { id: 'case-study', label: 'Case Study' },
-  { id: 'web', label: 'Web' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'work', label: 'Work' },
   { id: 'contact', label: 'Contact' },
 ] as const
 
-export const roles = [
-  'Graphics Designer',
-  'UI/UX Designer',
-  'Visual Designer',
-  'Mobile & Web Designer',
-]
-
 export const heroStats = [
-  '2+ Years Experience',
-  '9 Featured Projects',
-  '4 Core Design Tools',
-  'Calm Companion UX',
+  { value: '2+', label: 'Years Experience' },
+  { value: '9+', label: 'Shipped Projects' },
+  { value: '4', label: 'Core Design Tools' },
 ]
 
 export const aboutParagraphs = [
@@ -277,6 +266,7 @@ export type Project = {
   id: string
   title: string
   category: WorkCategory
+  year: string
   tags: string[]
   description: string
   cover: string
@@ -289,6 +279,7 @@ export const projects: Project[] = [
     id: 'calm-case',
     title: 'Calm Companion UX Case Study',
     category: 'UI/UX',
+    year: '2026',
     tags: ['UI/UX', 'Case Study', 'Figma'],
     description:
       'A mental health and journaling app designed to support emotional well-being through mindful tools and a nurturing user experience.',
@@ -305,6 +296,7 @@ export const projects: Project[] = [
     id: 'calm-ios',
     title: 'Calm Companion iOS Presentation',
     category: 'Mobile Apps',
+    year: '2026',
     tags: ['Mobile Apps', 'UI/UX', 'iOS'],
     description:
       'An intuitive iOS wellness app helping users manage stress, emotions, and mental well-being daily.',
@@ -320,6 +312,7 @@ export const projects: Project[] = [
     id: 'calm-android',
     title: 'Calm Companion Android Presentation',
     category: 'Mobile Apps',
+    year: '2026',
     tags: ['Mobile Apps', 'UI/UX', 'Android'],
     description:
       'A nurturing Android app designed to support emotional well-being through journaling and mindful wellness tools.',
@@ -335,6 +328,7 @@ export const projects: Project[] = [
     id: 'calm-web',
     title: 'Calm Companion Website Presentation',
     category: 'Web Design',
+    year: '2026',
     tags: ['Web Design', 'UI/UX', 'Landing page'],
     description:
       'A modern wellness website supporting stress management, emotional clarity, and mindful daily self-care habits.',
@@ -350,6 +344,7 @@ export const projects: Project[] = [
     id: 'planform-modern',
     title: 'Planform — Modern Interior Design Website',
     category: 'Web Design',
+    year: '2026',
     tags: ['Web Design', 'UI/UX', 'Figma'],
     description:
       'A modern website concept for an interior design studio focused on intelligent space planning and a minimal aesthetic.',
@@ -365,6 +360,7 @@ export const projects: Project[] = [
     id: 'planform-minimal',
     title: 'Planform — Minimal Interior Design Website Presentation',
     category: 'Web Design',
+    year: '2026',
     tags: ['Web Design', 'UI/UX', 'Glassmorphism'],
     description:
       'A website presentation for Planform Interiors, an interior design studio concept built around space planning and minimal aesthetics.',
@@ -380,6 +376,7 @@ export const projects: Project[] = [
     id: 'furniture-design',
     title: 'Contemporary Furniture Website Design',
     category: 'Web Design',
+    year: '2026',
     tags: ['Web Design', 'UI/UX', 'Ecommerce'],
     description:
       'A thoughtfully designed furniture website that reflects calm, intentional living, craftsmanship, and timeless forms.',
@@ -395,6 +392,7 @@ export const projects: Project[] = [
     id: 'furniture-presentation',
     title: 'Contemporary Furniture Website Presentation',
     category: 'Web Design',
+    year: '2026',
     tags: ['Web Design', 'Branding', 'UI/UX'],
     description:
       'A contemporary furniture brand website designed to communicate craftsmanship, material honesty, and timeless aesthetics.',
@@ -410,6 +408,7 @@ export const projects: Project[] = [
     id: 'graphic-design',
     title: 'Graphic Design',
     category: 'Graphic Design',
+    year: '2026',
     tags: ['Graphic Design', 'Branding', 'Social Media'],
     description:
       'A graphic design portfolio covering logo concepts, branding, illustration, social media creatives, and fashion illustration.',

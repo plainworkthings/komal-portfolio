@@ -11,16 +11,16 @@ import { WorkGallery } from './components/WorkGallery'
 
 export default function App() {
   return (
-    <div className="min-h-screen font-sans text-ink">
+    <div className="min-h-screen bg-canvas font-sans text-body">
       <Header />
       <main>
         <Hero />
-        <About />
-        <Experience />
+        <WorkGallery />
         <CaseStudy />
         <WebConcepts />
+        <About />
+        <Experience />
         <Skills />
-        <WorkGallery />
         <Contact />
       </main>
       <Footer />
