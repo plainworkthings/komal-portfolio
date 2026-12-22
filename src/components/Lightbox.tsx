@@ -87,7 +87,7 @@ export function Lightbox({ project, index, onClose, onPrev, onNext, onSelect }: 
               href={project.href}
               target="_blank"
               rel="noreferrer"
-              className="mt-3 text-sm font-semibold text-lilac hover:underline"
+              className="mt-3 text-sm font-semibold text-white hover:underline"
             >
               View on Behance ↗
             </a>

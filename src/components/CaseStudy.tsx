@@ -13,7 +13,7 @@ type ViewerItem = {
 }
 
 const phoneImageClass =
-  'h-auto w-auto max-h-[26rem] max-w-[min(100%,12.5rem)] object-contain drop-shadow-[0_22px_40px_rgba(46,16,101,0.45)]'
+  'h-auto w-auto max-h-[26rem] max-w-[min(100%,12.5rem)] object-contain drop-shadow-[0_22px_40px_rgba(24,24,27,0.45)]'
 
 export function CaseStudy() {
   const [open, setOpen] = useState('01')
@@ -120,10 +120,10 @@ export function CaseStudy() {
               </div>
             </div>
 
-            <div className="border-t border-brand/10 bg-[#1B1626] text-white">
+            <div className="border-t border-brand/10 bg-[#18181B] text-white">
               <div className="flex flex-col gap-4 border-b border-white/10 px-5 py-5 sm:flex-row sm:items-center sm:justify-between md:px-8">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-lilac">Prototype screens</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/60">Prototype screens</p>
                   <p className="mt-1 font-display text-lg font-semibold text-white">{active?.label ?? 'Calm Companion'}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -335,7 +335,7 @@ function CaseStudyViewer({
       {viewer && item ? (
         <motion.div
           className="fixed inset-0 z-[100] flex items-center justify-center p-4"
-          style={{ backgroundColor: '#1B1626' }}
+          style={{ backgroundColor: '#18181B' }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

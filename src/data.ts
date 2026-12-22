@@ -7,6 +7,7 @@ export const profile = {
   location: 'Bhandara, India',
   behance: 'https://www.behance.net/komalraghorte',
   linkedin: 'https://www.linkedin.com/in/komal-raghorte-69a35b1a4/',
+  email: 'komalraghorte00@gmail.com',
   portrait: asset('images/komal_avatar.jpg'),
 }
 
@@ -31,7 +32,7 @@ export const roles = [
 export const heroStats = [
   '2+ Years Experience',
   '9 Featured Projects',
-  '4 Core Design Tools',
+  '6 Core Design Tools',
   'Calm Companion UX',
 ]
 
@@ -43,7 +44,7 @@ export const aboutParagraphs = [
 export const aboutStats = [
   { value: 2, suffix: '+', label: 'Years Experience' },
   { value: 9, suffix: '+', label: 'Featured Projects' },
-  { value: 4, suffix: '', label: 'Core Design Tools' },
+  { value: 6, suffix: '', label: 'Core Design Tools' },
   { value: 5, suffix: '', label: 'Degrees & Certifications' },
   { value: 2, suffix: '', label: 'Design Roles' },
   { value: 3, suffix: '', label: 'Web Concepts' },
@@ -263,6 +264,8 @@ export const skillGroups = [
     tools: [
       { name: 'Photoshop', logo: 'photoshop' as const },
       { name: 'Illustrator', logo: 'illustrator' as const },
+      { name: 'CorelDRAW', logo: 'coreldraw' as const },
+      { name: 'Canva', logo: 'canva' as const },
     ],
     skills: ['Social Creatives', 'Brand Visuals', 'Typography', 'Layout'],
   },

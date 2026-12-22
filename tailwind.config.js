@@ -4,14 +4,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: '#6D28D9',
-        brandDark: '#4C1D95',
-        cream: '#FAF8FF',
-        soft: '#F1EBFF',
-        ink: '#1B1626',
-        body: '#554D66',
-        sage: '#DDD6FE',
-        lilac: '#C4B5FD',
+        brand: '#27272A',
+        brandDark: '#18181B',
+        cream: '#F5F5F4',
+        soft: '#E7E5E4',
+        ink: '#18181B',
+        body: '#52525B',
+        sage: '#D6D3D1',
+        lilac: '#A8A29E',
+        line: '#E7E5E4',
       },
       fontFamily: {
         display: ['"Playfair Display"', 'Times New Roman', 'serif'],
@@ -21,7 +22,7 @@ export default {
         site: '88rem',
       },
       boxShadow: {
-        card: '0 12px 32px rgba(76, 29, 149, 0.07)',
+        card: '0 12px 32px rgba(24, 24, 27, 0.06)',
       },
     },
   },
