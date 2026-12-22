@@ -30,17 +30,17 @@ export function Contact() {
     <section id="contact" className="relative py-20">
       <SectionDecor glyphs={['✉', '@', '✦']} />
       <div className="relative mx-auto max-w-site px-5">
-        <SectionHeading title="Let's Connect" subtitle="Open to full-time roles and freelance design work." />
         <div className="grid min-w-0 items-center gap-10 lg:grid-cols-2">
           <Reveal className="min-w-0">
-            <p className="w-full max-w-xl leading-8 text-body">
+            <SectionHeading title="Let's Connect" subtitle="Open to full-time roles and freelance design work." />
+            <p className="w-full max-w-xl text-lg leading-relaxed text-ink/80">
               I am available for full-time and freelance opportunities in graphic design and UI/UX. If you
               would like to collaborate on mobile visuals, website concepts, or product interfaces, email
               me or reach out on LinkedIn or Behance.
             </p>
             <a
               href={`mailto:${profile.email}`}
-              className="mt-6 inline-flex rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition hover:bg-brandDark"
+              className="mt-6 inline-flex rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition hover:bg-brandDark"
             >
               Get in Touch
             </a>
@@ -50,8 +50,8 @@ export function Contact() {
             <div className="relative min-w-0">
               <div className="absolute -left-6 top-6 h-24 w-24 rounded-full bg-soft blur-2xl" />
               <div className="absolute -right-4 bottom-4 h-28 w-28 rounded-full bg-brand/10 blur-2xl" />
-              <div className="card relative rounded-3xl p-6">
-                <h3 className="font-display text-2xl font-bold">Find me online</h3>
+              <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white via-soft to-[#d6d3d1] p-6 shadow-card">
+                <h3 className="relative mb-4 font-display text-xl font-bold">Find me online</h3>
                 <div className="mt-5 space-y-3">
                   {links.map((link) => (
                     <a

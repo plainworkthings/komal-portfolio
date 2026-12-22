@@ -40,46 +40,44 @@ export function About() {
   return (
     <section id="about" className="relative py-20">
       <SectionDecor glyphs={['Aa', '✦', '▭']} />
-      <div className="relative mx-auto max-w-site px-5">
-        <SectionHeading title="About Me" subtitle="Graphics Designer and UI/UX Designer from Bhandara, India." />
-        <div className="grid min-w-0 items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
-          <div>
-            {aboutParagraphs.map((paragraph) => (
-              <Reveal key={paragraph}>
-                <p className="mb-4 leading-8 text-body">{paragraph}</p>
+      <div className="relative mx-auto grid max-w-site items-center gap-12 px-5 md:grid-cols-2">
+        <div>
+          <SectionHeading title="About Me" />
+          {aboutParagraphs.map((paragraph) => (
+            <Reveal key={paragraph}>
+              <p className="mb-4 text-lg leading-relaxed text-ink/80">{paragraph}</p>
+            </Reveal>
+          ))}
+          <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-4">
+            {aboutStats.map((stat, index) => (
+              <Reveal key={stat.label} delay={index * 0.06}>
+                <div className="card h-full rounded-2xl p-3 text-center sm:p-4">
+                  <p className="font-display text-2xl font-bold text-brand sm:text-3xl">
+                    <CountUp value={stat.value} suffix={stat.suffix} />
+                  </p>
+                  <p className="mt-1 text-[11px] leading-4 text-ink/65 sm:text-xs">{stat.label}</p>
+                </div>
               </Reveal>
             ))}
-            <div className="mt-8 grid grid-cols-2 gap-4">
-              {aboutStats.map((stat, index) => (
-                <Reveal key={stat.label} delay={index * 0.06}>
-                  <div className="card rounded-2xl p-5">
-                    <p className="font-display text-3xl font-bold text-brand">
-                      <CountUp value={stat.value} suffix={stat.suffix} />
-                    </p>
-                    <p className="mt-1 text-sm text-body">{stat.label}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
           </div>
-
-          <Reveal className="flex justify-center">
-            <div className="relative">
-              <div className="absolute -right-8 top-10 h-48 w-48 rounded-full bg-brand/80" />
-              <figure className="relative rotate-3 rounded-sm bg-white p-3 pb-12 shadow-xl transition hover:rotate-0">
-                <span className="absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 rounded-sm bg-brand/80" />
-                <img
-                  src={profile.portrait}
-                  alt="Komal Raghorte"
-                  className="aspect-[4/5] w-64 object-cover"
-                />
-                <figcaption className="absolute inset-x-0 bottom-3 text-center font-display text-sm italic text-ink/70">
-                  Design with care
-                </figcaption>
-              </figure>
-            </div>
-          </Reveal>
         </div>
+
+        <Reveal className="flex justify-center">
+          <div className="relative mx-auto w-72 md:w-80">
+            <div className="absolute -bottom-8 -right-10 h-56 w-56 rounded-full bg-brand/90" />
+            <figure className="relative rotate-3 bg-white p-4 pb-12 shadow-2xl transition hover:rotate-0 hover:scale-[1.04]">
+              <span className="absolute -top-4 left-1/2 h-7 w-24 -translate-x-1/2 -rotate-3 bg-brand/80" />
+              <img
+                src={profile.portrait}
+                alt="Komal Raghorte"
+                className="aspect-[4/5] w-full object-cover"
+              />
+              <figcaption className="absolute inset-x-0 bottom-3 text-center font-display text-xl italic text-ink">
+                Design with care
+              </figcaption>
+            </figure>
+          </div>
+        </Reveal>
       </div>
     </section>
   )

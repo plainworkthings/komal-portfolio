@@ -97,7 +97,7 @@ export function Header() {
         <div className="flex shrink-0 items-center gap-2">
           <a
             href={`mailto:${profile.email}`}
-            className="hidden rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white shadow-md shadow-brand/30 transition hover:bg-brandDark sm:inline-flex"
+            className="inline-flex rounded-md bg-brand px-4 py-2 text-sm font-semibold text-white shadow-md shadow-brand/30 transition hover:bg-brandDark"
           >
             Get in Touch
           </a>

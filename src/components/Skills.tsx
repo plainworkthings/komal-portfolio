@@ -14,9 +14,9 @@ export function Skills() {
         <div className="grid gap-6 lg:grid-cols-3">
           {skillGroups.map((group, groupIndex) => (
             <Reveal key={group.title} delay={groupIndex * 0.08}>
-              <article className="card h-full rounded-3xl p-6">
+              <article className="card h-full rounded-2xl p-6">
                 <h3 className="font-display text-2xl font-bold">{group.title}</h3>
-                <div className="mt-6 flex flex-wrap gap-4">
+                <div className="mt-6 flex flex-wrap gap-5">
                   {group.tools.map((tool, index) => (
                     <div key={tool.name} className="w-[4.75rem] text-center">
                       <div

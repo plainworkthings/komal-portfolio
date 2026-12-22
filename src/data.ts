@@ -31,7 +31,7 @@ export const roles = [
 
 export const heroStats = [
   '2+ Years Experience',
-  '9 Featured Projects',
+  '10 Featured Projects',
   '6 Core Design Tools',
   'Calm Companion UX',
 ]
@@ -43,7 +43,7 @@ export const aboutParagraphs = [
 
 export const aboutStats = [
   { value: 2, suffix: '+', label: 'Years Experience' },
-  { value: 9, suffix: '+', label: 'Featured Projects' },
+  { value: 10, suffix: '+', label: 'Featured Projects' },
   { value: 6, suffix: '', label: 'Core Design Tools' },
   { value: 5, suffix: '', label: 'Degrees & Certifications' },
   { value: 2, suffix: '', label: 'Design Roles' },
@@ -276,20 +276,47 @@ export const skillGroups = [
   },
 ]
 
-export type WorkCategory = 'UI/UX' | 'Web Design' | 'Mobile Apps' | 'Graphic Design'
+export type WorkCategory = 'Theme Packs' | 'UI/UX' | 'Web Design' | 'Mobile Apps' | 'Graphic Design'
 
 export type Project = {
   id: string
   title: string
   category: WorkCategory
   tags: string[]
+  tools?: string[]
   description: string
   cover: string
   images: string[]
   href: string
 }
 
+const kikaPortfolioImages = Array.from({ length: 18 }, (_, i) => {
+  const n = String(i + 1).padStart(2, '0')
+  const gif = ['03', '04', '06', '07', '09', '10', '12', '13', '16'].includes(n)
+  return asset(`images/kika-portfolio/${n}.${gif ? 'gif' : 'png'}`)
+})
+
 export const projects: Project[] = [
+  {
+    id: 'kika-portfolio',
+    title: 'Graphic & UI Design Portfolio',
+    category: 'Theme Packs',
+    tags: [
+      'ThemePacks',
+      'Photowalls',
+      'Battery GIFs',
+      'Super Themes',
+      'Icon Design',
+      'Mobile UI',
+      'Wallpaper Design',
+    ],
+    tools: ['Photoshop', 'Figma'],
+    description:
+      'A collection of my graphic and UI design work, showcasing creative visual concepts and digital customization. This portfolio features ThemePacks, Photowalls, Battery GIFs and Super Themes, highlighting my approach to colors, composition, icon design, and visual details.',
+    cover: asset('images/kika-portfolio/01.png'),
+    images: kikaPortfolioImages,
+    href: 'https://www.behance.net/gallery/256716271/Graphic-UI-Design-Portfolio',
+  },
   {
     id: 'calm-case',
     title: 'Calm Companion UX Case Study',
@@ -428,4 +455,4 @@ export const projects: Project[] = [
   },
 ]
 
-export const workFilters = ['All', 'UI/UX', 'Web Design', 'Mobile Apps', 'Graphic Design'] as const
+export const workFilters = ['All', 'Theme Packs', 'UI/UX', 'Web Design', 'Mobile Apps', 'Graphic Design'] as const
