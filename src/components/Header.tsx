@@ -85,7 +85,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <a
             href="#contact"
-            className="inline-flex rounded-full bg-ink px-3 py-2 text-sm font-medium text-white transition hover:bg-zinc-800 sm:px-4"
+            className="inline-flex rounded-full bg-ink px-3 py-2 text-sm font-medium text-white transition hover:bg-zinc-900 sm:px-4"
             onClick={(event) => {
               event.preventDefault()
               go('contact')

@@ -19,7 +19,7 @@ export function Hero() {
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href="#work"
-              className="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800"
+              className="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-900"
             >
               Explore Work
             </a>

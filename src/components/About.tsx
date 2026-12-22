@@ -4,9 +4,13 @@ import { Reveal, SectionHeading } from './Reveal'
 export function About() {
   return (
     <section id="about" className="border-y border-line bg-wash py-20">
-      <div className="mx-auto grid max-w-site gap-12 px-5 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-site gap-6 px-5 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
-          <SectionHeading eyebrow="About" title="A visual designer moving into product work" />
+          <SectionHeading
+            eyebrow="About"
+            title="A visual designer moving into product work"
+            className="mb-0 lg:mb-10"
+          />
         </div>
         <div className="lg:col-span-7">
           {aboutParagraphs.map((paragraph) => (
