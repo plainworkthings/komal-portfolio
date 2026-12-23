@@ -208,7 +208,7 @@ export function CaseStudy() {
               </div>
             </div>
 
-            <div className="border-t border-brand/10 bg-cream px-4 py-8 md:px-8">
+            <div className="border-t border-brand/10 bg-white/80 px-4 py-8 md:px-8">
               <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Case Study Slides</p>

@@ -53,7 +53,7 @@ export function Header() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-brand/10 bg-cream/85 backdrop-blur">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-zinc-200/70 bg-white/80 backdrop-blur-sm">
       <div className="mx-auto flex max-w-site items-center justify-between gap-3 px-5 py-3">
         <a
           href="#top"
@@ -122,7 +122,7 @@ export function Header() {
       <AnimatePresence>
         {open ? (
           <motion.div
-            className="border-t border-brand/10 bg-cream/95 px-5 py-4 lg:hidden"
+            className="border-t border-zinc-200/70 bg-white/95 px-5 py-4 lg:hidden"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}

@@ -70,7 +70,10 @@ export function About() {
               <img
                 src={profile.portrait}
                 alt="Komal Raghorte"
-                className="aspect-[4/5] w-full object-cover"
+                className="aspect-[4/5] w-full object-cover object-[center_28%]"
+                width={1024}
+                height={1024}
+                decoding="async"
               />
               <figcaption className="absolute inset-x-0 bottom-3 text-center font-display text-xl italic text-ink">
                 Design with care
