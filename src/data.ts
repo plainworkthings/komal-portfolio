@@ -58,9 +58,9 @@ export const experience = [
     current: true,
     meta: 'Full-time · Remote · India',
     points: [
-      'Design icons, stickers, and theme-based visuals for mobile applications.',
-      'Focus on engaging, consistent designs that improve the user experience.',
-      'Keep visual systems aligned so assets feel cohesive across screens and themes.',
+      'Designed 90+ Android and iOS mobile theme packs, including icons, widgets and wallpapers.',
+      'Maintained visual consistency across UI assets in line with app store design guidelines.',
+      'Collaborated with product teams to develop theme concepts and deliver creative assets within tight deadlines.',
     ],
   },
   {
