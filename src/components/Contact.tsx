@@ -35,7 +35,7 @@ export function Contact() {
             <SectionHeading title="Let's Connect" subtitle="Open to full-time roles and freelance design work." />
             <p className="w-full max-w-xl text-lg leading-relaxed text-ink/80">
               I am available for full-time and freelance opportunities in graphic design and UI/UX. If you
-              would like to collaborate on mobile visuals, website concepts, or product interfaces, email
+              would like to collaborate, email
               me or reach out on LinkedIn or Behance.
             </p>
             <a
