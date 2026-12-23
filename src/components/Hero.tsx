@@ -1,42 +1,7 @@
 import { motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
-import { profile, roles } from '../data'
+import { profile } from '../data'
 import { ToolLogo, type ToolLogoId } from './ToolLogo'
 
-function Typewriter() {
-  const [index, setIndex] = useState(0)
-  const [text, setText] = useState('')
-  const [deleting, setDeleting] = useState(false)
-
-  useEffect(() => {
-    const current = roles[index]
-    const doneTyping = text === current
-    const doneDeleting = text === ''
-    const delay = deleting ? 40 : doneTyping ? 1400 : 70
-
-    const timer = window.setTimeout(() => {
-      if (!deleting && !doneTyping) {
-        setText(current.slice(0, text.length + 1))
-      } else if (!deleting && doneTyping) {
-        setDeleting(true)
-      } else if (deleting && !doneDeleting) {
-        setText(current.slice(0, text.length - 1))
-      } else {
-        setDeleting(false)
-        setIndex((value) => (value + 1) % roles.length)
-      }
-    }, delay)
-
-    return () => window.clearTimeout(timer)
-  }, [deleting, index, text])
-
-  return (
-    <p className="mt-3 min-h-[1.75rem] text-lg font-semibold text-ink md:text-xl">
-      {text}
-      <span className="cursor-blink ml-0.5 inline-block h-5 w-0.5 translate-y-0.5 bg-brand" />
-    </p>
-  )
-}
 
 function WordReveal({ text }: { text: string }) {
   return (
@@ -89,8 +54,8 @@ export function Hero() {
             <br />
             Raghorte
           </h1>
-          <Typewriter />
-          <WordReveal text="I design clean, consistent visuals and calm, user-focused interfaces for mobile apps, websites, and brand stories." />
+          <p className="mt-4 text-xl font-semibold tracking-tight text-ink md:text-2xl">UI/UX | Graphic Designer</p>
+          <WordReveal text="I design clean, consistent visuals and calm, user-focused interfaces for mobile apps and websites." />
           <p className="mt-3 text-sm text-ink/60">📍 {profile.location}</p>
           <div className="mt-8 flex flex-wrap gap-4">
             <a
