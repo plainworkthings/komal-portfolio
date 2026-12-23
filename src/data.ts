@@ -253,27 +253,30 @@ export const webConcepts = [
   },
 ]
 
-export const skillGroups = [
-  {
-    title: 'UI/UX & Prototyping',
-    tools: [{ name: 'Figma', logo: 'figma' as const }],
-    skills: ['User Flows', 'Wireframing', 'Prototyping', 'UX Research', 'Usability'],
-  },
-  {
-    title: 'Visual & Brand Design',
-    tools: [
-      { name: 'Photoshop', logo: 'photoshop' as const },
-      { name: 'Illustrator', logo: 'illustrator' as const },
-      { name: 'CorelDRAW', logo: 'coreldraw' as const },
-      { name: 'Canva', logo: 'canva' as const },
-    ],
-    skills: ['Social Creatives', 'Brand Visuals', 'Typography', 'Layout'],
-  },
-  {
-    title: 'Motion & Production',
-    tools: [{ name: 'Jitter', logo: 'jitter' as const }],
-    skills: ['App Icons', 'Stickers', 'Theme Visuals', 'Presentations', 'Mobile UI'],
-  },
+export const designTools = [
+  { name: 'Photoshop', logo: 'photoshop' as const },
+  { name: 'Illustrator', logo: 'illustrator' as const },
+  { name: 'CorelDRAW', logo: 'coreldraw' as const },
+  { name: 'Figma', logo: 'figma' as const },
+  { name: 'Canva', logo: 'canva' as const },
+  { name: 'Jitter', logo: 'jitter' as const },
+]
+
+export const skillHighlights = [
+  'User Flows',
+  'Wireframing',
+  'Prototyping',
+  'UX Research',
+  'Usability',
+  'Social Creatives',
+  'Brand Visuals',
+  'Typography',
+  'Layout',
+  'App Icons',
+  'Stickers',
+  'Theme Visuals',
+  'Presentations',
+  'Mobile UI',
 ]
 
 export type WorkCategory = 'Theme Packs' | 'UI/UX' | 'Web Design' | 'Mobile Apps' | 'Graphic Design'

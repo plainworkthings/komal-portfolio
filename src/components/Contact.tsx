@@ -50,7 +50,7 @@ export function Contact() {
             <div className="relative min-w-0">
               <div className="absolute -left-6 top-6 h-24 w-24 rounded-full bg-soft blur-2xl" />
               <div className="absolute -right-4 bottom-4 h-28 w-28 rounded-full bg-brand/10 blur-2xl" />
-              <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white via-soft to-[#d6d3d1] p-6 shadow-card">
+              <div className="relative overflow-hidden rounded-3xl border border-zinc-200/70 bg-white/90 p-6 shadow-card backdrop-blur-sm">
                 <h3 className="relative mb-4 font-display text-xl font-bold">Find me online</h3>
                 <div className="mt-5 space-y-3">
                   {links.map((link) => (

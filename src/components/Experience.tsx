@@ -15,7 +15,7 @@ export function Experience() {
           {experience.map((job, index) => (
             <Reveal key={job.company} delay={index * 0.08} className="relative mb-8">
               <span
-                className={`absolute -left-[1.95rem] top-6 h-3.5 w-3.5 rounded-full border-4 border-cream md:-left-[2.45rem] ${
+                className={`absolute -left-[1.95rem] top-6 h-3.5 w-3.5 rounded-full border-4 border-white md:-left-[2.45rem] ${
                   job.current ? 'bg-brand' : 'bg-brand/40'
                 }`}
               />

@@ -141,10 +141,7 @@ export function Hero() {
             ))}
 
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-10 text-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-full border border-white/30 bg-white/10 font-display text-3xl font-bold tracking-wide text-white shadow-lg backdrop-blur md:h-24 md:w-24 md:text-4xl">
-                KR
-              </div>
-              <div className="mt-4 w-40 rounded-2xl bg-white/90 px-3 py-2.5 shadow-lg backdrop-blur md:w-44 md:px-4 md:py-3">
+              <div className="w-40 rounded-2xl bg-white/90 px-3 py-2.5 shadow-lg backdrop-blur md:w-44 md:px-4 md:py-3">
                 <AnimatePresence mode="wait">
                   <motion.p
                     key={heroStats[stat]}
