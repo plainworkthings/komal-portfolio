@@ -4,7 +4,7 @@ export const profile = {
   name: 'Komal Raghorte',
   firstName: 'Komal',
   lastName: 'Raghorte',
-  location: 'Bhandara, India',
+  location: 'Maharashtra, India',
   behance: 'https://www.behance.net/komalraghorte',
   linkedin: 'https://www.linkedin.com/in/komal-raghorte-69a35b1a4/',
   email: 'komalraghorte00@gmail.com',
