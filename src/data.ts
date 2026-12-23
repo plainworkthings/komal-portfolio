@@ -53,7 +53,7 @@ export const aboutStats = [
 export const experience = [
   {
     role: 'Graphics Designer',
-    company: 'Kika Tech',
+    company: 'Kika Tech (International)',
     period: 'Mar 2026 – Present',
     current: true,
     meta: 'Full-time · Remote · India',
