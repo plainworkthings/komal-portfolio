@@ -56,7 +56,7 @@ export const experience = [
     company: 'Kika Tech',
     period: 'Mar 2026 – Present',
     current: true,
-    meta: 'Full-time · India',
+    meta: 'Full-time · Remote · India',
     points: [
       'Design icons, stickers, and theme-based visuals for mobile applications.',
       'Focus on engaging, consistent designs that improve the user experience.',
