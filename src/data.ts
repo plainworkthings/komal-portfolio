@@ -8,6 +8,7 @@ export const profile = {
   behance: 'https://www.behance.net/komalraghorte',
   linkedin: 'https://www.linkedin.com/in/komal-raghorte-69a35b1a4/',
   email: 'komalraghorte00@gmail.com',
+  portrait: asset('images/komal_avatar.jpg'),
 }
 
 export const navItems = [
