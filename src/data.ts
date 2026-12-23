@@ -82,7 +82,7 @@ export const education = [
     title: 'Certificate in UI/UX',
     school: 'DesignBoat UI/UX School',
     period: 'Aug 2025 – Jan 2026',
-    place: 'Bangalore',
+    place: 'Online',
   },
   {
     title: 'Certificate in UI/UX',
