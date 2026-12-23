@@ -1,6 +1,6 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
-import { heroStats, profile, roles } from '../data'
+import { profile, roles } from '../data'
 import { ToolLogo, type ToolLogoId } from './ToolLogo'
 
 function Typewriter() {
@@ -66,7 +66,6 @@ const tools: { id: ToolLogoId; label: string; className: string }[] = [
 ]
 
 export function Hero() {
-  const [stat, setStat] = useState(0)
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -141,18 +140,10 @@ export function Hero() {
             ))}
 
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-10 text-center">
-              <div className="w-40 rounded-2xl bg-white/90 px-3 py-2.5 shadow-lg backdrop-blur md:w-44 md:px-4 md:py-3">
-                <AnimatePresence mode="wait">
-                  <motion.p
-                    key={heroStats[stat]}
-                    className="text-sm font-semibold text-brand"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                  >
-                    {heroStats[stat]}
-                  </motion.p>
-                </AnimatePresence>
+              <div className="w-44 rounded-2xl bg-white/95 px-4 py-3 shadow-lg backdrop-blur md:w-48">
+                <p className="text-sm font-semibold tracking-tight text-brand">
+                  UI/UX &amp; Graphics
+                </p>
               </div>
             </div>
 
