@@ -94,7 +94,7 @@ export const education = [
     title: 'Certificate in Graphics Design',
     school: 'Design Centre Institute of Creativity and Innovation (DCICI)',
     period: 'Apr 2023 – Feb 2024',
-    place: 'Indore',
+    place: 'Online',
   },
   {
     title: 'Diploma in Fashion Design',
