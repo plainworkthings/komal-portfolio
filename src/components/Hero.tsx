@@ -67,12 +67,6 @@ const tools: { id: ToolLogoId; label: string; className: string }[] = [
 
 export function Hero() {
 
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setStat((value) => (value + 1) % heroStats.length)
-    }, 2800)
-    return () => window.clearInterval(timer)
-  }, [])
 
   return (
     <section id="top" className="relative overflow-hidden">
