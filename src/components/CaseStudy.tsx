@@ -2,6 +2,17 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { caseStudy } from '../data'
+import {
+  ArrowUpRightIcon,
+  BulletMark,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CircleIcon,
+  LayoutIcon,
+  MinusIcon,
+  PlusIcon,
+  SparkleIcon,
+} from './Icons'
 import { Reveal, SectionDecor, SectionHeading } from './Reveal'
 
 type PlatformFilter = 'All' | 'iOS' | 'Android'
@@ -54,7 +65,13 @@ export function CaseStudy() {
 
   return (
     <section id="case-study" className="relative py-20">
-      <SectionDecor glyphs={['UX', '✦', '○']} />
+      <SectionDecor
+        glyphs={[
+          <LayoutIcon key="layout" className="h-14 w-14 md:h-16 md:w-16" />,
+          <SparkleIcon key="spark" className="h-12 w-12 md:h-14 md:w-14" />,
+          <CircleIcon key="circle" className="h-12 w-12 md:h-14 md:w-14" />,
+        ]}
+      />
       <div className="relative mx-auto max-w-site px-5">
         <SectionHeading
           title="Featured UX Case Study"
@@ -74,7 +91,10 @@ export function CaseStudy() {
                   rel="noreferrer"
                   className="mt-6 inline-flex rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brandDark"
                 >
-                  Behance Case Study ↗
+                  <span className="inline-flex items-center gap-1.5">
+                    Behance Case Study
+                    <ArrowUpRightIcon className="h-4 w-4" />
+                  </span>
                 </a>
               </div>
 
@@ -93,7 +113,9 @@ export function CaseStudy() {
                           <span className="font-display text-lg font-bold text-brand">{item.id}</span>
                           <span className="font-semibold text-ink">{item.title}</span>
                         </span>
-                        <span className="text-xl text-brand">{isOpen ? '−' : '+'}</span>
+                        <span className="text-brand">
+                          {isOpen ? <MinusIcon className="h-5 w-5" /> : <PlusIcon className="h-5 w-5" />}
+                        </span>
                       </button>
                       <AnimatePresence initial={false}>
                         {isOpen ? (
@@ -107,7 +129,10 @@ export function CaseStudy() {
                               <p>{item.body}</p>
                               <ul className="mt-3 space-y-1">
                                 {item.points.map((point) => (
-                                  <li key={point}>✦ {point}</li>
+                                  <li key={point} className="flex gap-2">
+                                    <BulletMark className="mt-1.5 h-3.5 w-3.5 shrink-0 text-brand" />
+                                    <span>{point}</span>
+                                  </li>
                                 ))}
                               </ul>
                             </div>
@@ -152,7 +177,7 @@ export function CaseStudy() {
                   className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-white/5 text-xl text-white hover:bg-white/10 md:left-6"
                   aria-label="Previous screen"
                 >
-                  ‹
+                  <ChevronLeftIcon className="h-5 w-5" />
                 </button>
                 <button
                   type="button"
@@ -160,7 +185,7 @@ export function CaseStudy() {
                   className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-white/5 text-xl text-white hover:bg-white/10 md:right-6"
                   aria-label="Next screen"
                 >
-                  ›
+                  <ChevronRightIcon className="h-5 w-5" />
                 </button>
 
                 <div className="mx-auto flex max-w-4xl items-center justify-center gap-6 md:gap-10">
@@ -220,7 +245,10 @@ export function CaseStudy() {
                   rel="noreferrer"
                   className="text-sm font-semibold text-brand hover:text-brandDark"
                 >
-                  View case study on Behance ↗
+                  <span className="inline-flex items-center gap-1.5">
+                    View case study on Behance
+                    <ArrowUpRightIcon className="h-4 w-4" />
+                  </span>
                 </a>
               </div>
 
@@ -232,7 +260,7 @@ export function CaseStudy() {
                     className="absolute left-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-brand/15 bg-white text-xl text-ink hover:border-brand"
                     aria-label="Previous slide"
                   >
-                    ‹
+                    <ChevronLeftIcon className="h-5 w-5" />
                   </button>
                   <button
                     type="button"
@@ -252,7 +280,7 @@ export function CaseStudy() {
                     className="absolute right-0 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-brand/15 bg-white text-xl text-ink hover:border-brand"
                     aria-label="Next slide"
                   >
-                    ›
+                    <ChevronRightIcon className="h-5 w-5" />
                   </button>
                 </div>
                 <p className="mt-4 text-center text-sm font-medium text-ink">{slide.label}</p>
@@ -357,7 +385,7 @@ function CaseStudyViewer({
             }}
             aria-label="Previous image"
           >
-            ‹
+            <ChevronLeftIcon className="h-6 w-6" />
           </button>
           <button
             type="button"
@@ -368,7 +396,7 @@ function CaseStudyViewer({
             }}
             aria-label="Next image"
           >
-            ›
+            <ChevronRightIcon className="h-6 w-6" />
           </button>
           <div
             className="flex max-h-[calc(100dvh-2rem)] w-full max-w-5xl flex-col items-center px-10"

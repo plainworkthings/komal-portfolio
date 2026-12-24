@@ -1,5 +1,14 @@
 import { motion } from 'framer-motion'
 import { profile } from '../data'
+import {
+  ArrowRightIcon,
+  CircleIcon,
+  LayoutIcon,
+  MapPinIcon,
+  PlusIcon,
+  SmartphoneIcon,
+  SparkleIcon,
+} from './Icons'
 import { ToolLogo, type ToolLogoId } from './ToolLogo'
 
 
@@ -36,9 +45,9 @@ export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <span className="floaty absolute left-8 top-32 font-display text-4xl text-brand/20">+</span>
-        <span className="floaty absolute left-24 top-64 text-3xl text-brand/20">○</span>
-        <span className="floaty absolute right-[42%] top-40 text-3xl text-brand/20">✦</span>
+        <PlusIcon className="floaty absolute left-8 top-32 h-8 w-8 text-brand/20" />
+        <CircleIcon className="floaty absolute left-24 top-64 h-7 w-7 text-brand/20" />
+        <SparkleIcon className="floaty absolute right-[42%] top-40 h-7 w-7 text-brand/20" />
         <div className="absolute -left-16 top-40 h-56 w-56 rounded-full bg-soft blur-3xl" />
       </div>
 
@@ -56,13 +65,19 @@ export function Hero() {
           </h1>
           <p className="mt-4 text-xl font-semibold tracking-tight text-ink md:text-2xl">UI/UX | Graphic Designer</p>
           <WordReveal text="I design clean, consistent visuals and calm, user-focused interfaces for mobile apps and websites." />
-          <p className="mt-3 text-sm text-ink/60">📍 {profile.location}</p>
+          <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-ink/60">
+            <MapPinIcon className="h-4 w-4 text-brand" />
+            {profile.location}
+          </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <a
               href="#work"
               className="rounded-lg bg-brand px-7 py-3 font-semibold text-white shadow-lg shadow-brand/30 transition hover:-translate-y-0.5 hover:bg-brandDark"
             >
-              View My Work →
+              <span className="inline-flex items-center gap-2">
+                View My Work
+                <ArrowRightIcon className="h-4 w-4" />
+              </span>
             </a>
             <a
               href={profile.behance}
@@ -106,14 +121,17 @@ export function Hero() {
               </div>
             </div>
 
-            <span className="floaty absolute -left-2 top-8 z-20 rounded-full bg-white px-3 py-1 text-xs font-medium shadow-md md:-left-6 md:top-10">
-              🎨 UI/UX
+            <span className="floaty absolute left-2 top-8 z-20 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-medium shadow-md md:-left-6 md:top-10">
+              <LayoutIcon className="h-3.5 w-3.5 text-brand" />
+              UI/UX
             </span>
-            <span className="floaty absolute -right-1 top-6 z-20 rounded-full bg-white px-3 py-1 text-xs font-medium shadow-md md:right-2 md:top-2">
-              ✦ Visual Design
+            <span className="floaty absolute left-2 top-[4.6rem] z-20 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-medium shadow-md md:left-auto md:right-2 md:top-2">
+              <SparkleIcon className="h-3.5 w-3.5 text-brand" />
+              Visual Design
             </span>
-            <span className="floaty absolute -left-1 bottom-10 z-20 rounded-full bg-white px-3 py-1 text-xs font-medium shadow-md md:bottom-16 md:left-2">
-              📱 Mobile Apps
+            <span className="floaty absolute left-2 bottom-10 z-20 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-medium shadow-md md:bottom-16 md:left-2">
+              <SmartphoneIcon className="h-3.5 w-3.5 text-brand" />
+              Mobile Apps
             </span>
           </div>
         </div>

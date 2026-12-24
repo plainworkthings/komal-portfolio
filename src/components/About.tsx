@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { aboutParagraphs, aboutStats, profile } from '../data'
+import { FrameIcon, SparkleIcon, TypeIcon } from './Icons'
 import { Reveal, SectionDecor, SectionHeading } from './Reveal'
 
 function CountUp({ value, suffix }: { value: number; suffix: string }) {
@@ -39,7 +40,13 @@ function CountUp({ value, suffix }: { value: number; suffix: string }) {
 export function About() {
   return (
     <section id="about" className="relative py-20">
-      <SectionDecor glyphs={['Aa', '✦', '▭']} />
+      <SectionDecor
+        glyphs={[
+          <TypeIcon key="type" className="h-14 w-14 md:h-16 md:w-16" />,
+          <SparkleIcon key="spark" className="h-12 w-12 md:h-14 md:w-14" />,
+          <FrameIcon key="frame" className="h-14 w-14 md:h-16 md:w-16" />,
+        ]}
+      />
       <div className="relative mx-auto grid max-w-site items-center gap-12 px-5 md:grid-cols-2">
         <div>
           <SectionHeading title="About Me" />

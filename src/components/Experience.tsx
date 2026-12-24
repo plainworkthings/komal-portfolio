@@ -1,10 +1,17 @@
 import { education, experience } from '../data'
+import { BulletMark, CircleIcon, SparkleIcon, TypeIcon } from './Icons'
 import { Reveal, SectionDecor, SectionHeading } from './Reveal'
 
 export function Experience() {
   return (
     <section id="experience" className="relative py-20">
-      <SectionDecor glyphs={['✦', 'Aa', '●']} />
+      <SectionDecor
+        glyphs={[
+          <SparkleIcon key="spark" className="h-12 w-12 md:h-14 md:w-14" />,
+          <TypeIcon key="type" className="h-14 w-14 md:h-16 md:w-16" />,
+          <CircleIcon key="circle" className="h-12 w-12 md:h-14 md:w-14" />,
+        ]}
+      />
       <div className="relative mx-auto max-w-site px-5">
         <SectionHeading
           title="Experience & Education"
@@ -32,7 +39,10 @@ export function Experience() {
                 </div>
                 <ul className="mt-4 space-y-2 text-sm leading-7 text-body">
                   {job.points.map((point) => (
-                    <li key={point}>✦ {point}</li>
+                    <li key={point} className="flex gap-2">
+                      <BulletMark />
+                      <span>{point}</span>
+                    </li>
                   ))}
                 </ul>
               </article>

@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { navItems, profile } from '../data'
+import { BrandLogo } from './BrandLogo'
 
 export function Header() {
   const [active, setActive] = useState('top')
@@ -57,13 +58,14 @@ export function Header() {
       <div className="mx-auto flex max-w-site items-center justify-between gap-3 px-5 py-3">
         <a
           href="#top"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand font-display text-lg font-bold text-white shadow-md transition hover:-rotate-6 hover:scale-110"
+          className="shrink-0 rounded-xl shadow-md transition hover:-rotate-6 hover:scale-110"
+          aria-label="Komal Raghorte, back to top"
           onClick={(event) => {
             event.preventDefault()
             go('top')
           }}
         >
-          KR
+          <BrandLogo className="h-11 w-11" />
         </a>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
