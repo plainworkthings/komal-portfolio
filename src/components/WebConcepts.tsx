@@ -1,10 +1,17 @@
 import { webConcepts } from '../data'
+import { ArrowRightIcon, BracesIcon, CodeIcon, FrameIcon } from './Icons'
 import { Reveal, SectionDecor, SectionHeading } from './Reveal'
 
 export function WebConcepts() {
   return (
     <section id="web" className="relative py-20">
-      <SectionDecor glyphs={['</>', '{ }', '▭']} />
+      <SectionDecor
+        glyphs={[
+          <CodeIcon key="code" className="h-14 w-14 md:h-16 md:w-16" />,
+          <BracesIcon key="braces" className="h-12 w-12 md:h-14 md:w-14" />,
+          <FrameIcon key="frame" className="h-14 w-14 md:h-16 md:w-16" />,
+        ]}
+      />
       <div className="relative mx-auto max-w-site px-5">
         <SectionHeading
           title="Web & UI Concepts"
@@ -49,7 +56,10 @@ export function WebConcepts() {
                     rel="noreferrer"
                     className="mt-4 inline-flex text-sm font-semibold text-brand hover:underline"
                   >
-                    View project →
+                    <span className="inline-flex items-center gap-1.5">
+                      View project
+                      <ArrowRightIcon className="h-4 w-4" />
+                    </span>
                   </a>
                 </div>
               </article>

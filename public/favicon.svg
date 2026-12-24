@@ -1,4 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#27272A"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#F5F5F4">KR</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Komal Raghorte</title>
+  <rect width="256" height="256" rx="52" fill="#18181B"/>
+  <g fill="#F4F4F5" transform="translate(8 10) scale(0.92)">
+    <path d="M114 48 H142 V208 H114 Z"/>
+    <path d="M46 48 V86 L116 156 V118 Z"/>
+    <path d="M116 100 V138 L46 208 V170 Z"/>
+    <path fill-rule="evenodd" d="M139 48 H168 A48 48 0 0 1 168 144 H139 Z M142 72 H164 A22 22 0 0 1 164 120 H142 Z"/>
+    <path d="M152 144 H180 L217 208 H189 Z"/>
+  </g>
 </svg>

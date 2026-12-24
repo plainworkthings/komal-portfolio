@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useMemo, useState } from 'react'
 import { projects, workFilters, type Project } from '../data'
+import { ArrowUpRightIcon, FrameIcon, SparkleIcon, TypeIcon } from './Icons'
 import { Lightbox } from './Lightbox'
 import { SectionDecor, SectionHeading } from './Reveal'
 
@@ -37,7 +38,13 @@ export function WorkGallery() {
 
   return (
     <section id="work" className="relative py-20">
-      <SectionDecor glyphs={['✦', '▭', 'Aa']} />
+      <SectionDecor
+        glyphs={[
+          <SparkleIcon key="spark" className="h-12 w-12 md:h-14 md:w-14" />,
+          <FrameIcon key="frame" className="h-14 w-14 md:h-16 md:w-16" />,
+          <TypeIcon key="type" className="h-14 w-14 md:h-16 md:w-16" />,
+        ]}
+      />
       <div className="relative mx-auto max-w-site px-5">
         <SectionHeading title="Featured Work" subtitle="Click any project to view it in full." />
 
@@ -79,7 +86,10 @@ export function WorkGallery() {
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                   <span className="absolute bottom-3 right-3 rounded-full bg-ink/70 px-3 py-1 text-xs text-white opacity-0 transition group-hover:opacity-100">
-                    View ↗
+                    <span className="inline-flex items-center gap-1">
+                      View
+                      <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                    </span>
                   </span>
                 </div>
                 <div className="p-4">

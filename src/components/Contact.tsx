@@ -1,4 +1,12 @@
 import { profile } from '../data'
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  BehanceIcon,
+  LinkedInIcon,
+  MailIcon,
+  SparkleIcon,
+} from './Icons'
 import { Reveal, SectionDecor, SectionHeading } from './Reveal'
 
 const links = [
@@ -6,21 +14,21 @@ const links = [
     label: 'Email',
     value: profile.email,
     href: `mailto:${profile.email}`,
-    mark: '@',
+    icon: MailIcon,
     external: false,
   },
   {
     label: 'LinkedIn',
     value: 'linkedin.com/in/komal-raghorte-69a35b1a4',
     href: profile.linkedin,
-    mark: 'in',
+    icon: LinkedInIcon,
     external: true,
   },
   {
     label: 'Behance',
     value: 'behance.net/komalraghorte',
     href: profile.behance,
-    mark: 'Be',
+    icon: BehanceIcon,
     external: true,
   },
 ]
@@ -28,7 +36,13 @@ const links = [
 export function Contact() {
   return (
     <section id="contact" className="relative py-20">
-      <SectionDecor glyphs={['✉', '@', '✦']} />
+      <SectionDecor
+        glyphs={[
+          <MailIcon key="mail" className="h-14 w-14 md:h-16 md:w-16" />,
+          <LinkedInIcon key="in" className="h-12 w-12 md:h-14 md:w-14" />,
+          <SparkleIcon key="spark" className="h-12 w-12 md:h-14 md:w-14" />,
+        ]}
+      />
       <div className="relative mx-auto max-w-site px-5">
         <div className="grid min-w-0 items-center gap-10 lg:grid-cols-2">
           <Reveal className="min-w-0">
@@ -61,8 +75,8 @@ export function Contact() {
                       rel={link.external ? 'noreferrer' : undefined}
                       className="group flex items-center gap-4 rounded-2xl border border-line bg-white p-4 transition hover:translate-x-1 hover:border-brand"
                     >
-                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-brandDark text-sm font-bold text-white shadow-md">
-                        {link.mark}
+                      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-brandDark text-white shadow-md">
+                        <link.icon className={link.label === 'Behance' ? 'h-6 w-6' : 'h-5 w-5'} />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-[11px] font-semibold uppercase tracking-wider text-brand">
@@ -74,12 +88,20 @@ export function Contact() {
                               komalraghorte00@<wbr />
                               gmail.com
                             </>
+                          ) : link.label === 'Behance' ? (
+                            <>
+                              behance.net/
+                              <wbr />
+                              komalraghorte
+                            </>
                           ) : (
                             link.value
                           )}
                         </span>
                       </span>
-                      <span className="text-brand">{link.external ? '↗' : '→'}</span>
+                      <span className="text-brand">
+                        {link.external ? <ArrowUpRightIcon className="h-4 w-4" /> : <ArrowRightIcon className="h-4 w-4" />}
+                      </span>
                     </a>
                   ))}
                 </div>

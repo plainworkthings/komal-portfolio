@@ -44,13 +44,13 @@ export function SectionHeading({
   )
 }
 
-export function SectionDecor({ glyphs }: { glyphs: string[] }) {
+export function SectionDecor({ glyphs }: { glyphs: ReactNode[] }) {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
       {glyphs.map((glyph, index) => (
         <span
-          key={`${glyph}-${index}`}
-          className="absolute font-display text-5xl font-bold text-brand/15 md:text-7xl"
+          key={index}
+          className="absolute text-brand/15"
           style={{
             top: `${12 + ((index * 23) % 70)}%`,
             left: `${8 + ((index * 31) % 80)}%`,

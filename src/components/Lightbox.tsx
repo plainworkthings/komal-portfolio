@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import type { Project } from '../data'
+import { ArrowUpRightIcon, ChevronLeftIcon, ChevronRightIcon, CloseIcon } from './Icons'
 
 type LightboxProps = {
   project: Project | null
@@ -43,7 +44,10 @@ export function Lightbox({ project, index, onClose, onPrev, onNext, onSelect }: 
             className="absolute right-5 top-5 rounded-full bg-white/10 px-4 py-2 text-sm text-white hover:bg-white/20"
             onClick={onClose}
           >
-            ✕ Close
+            <span className="inline-flex items-center gap-1.5">
+              <CloseIcon className="h-4 w-4" />
+              Close
+            </span>
           </button>
 
           <button
@@ -55,7 +59,7 @@ export function Lightbox({ project, index, onClose, onPrev, onNext, onSelect }: 
             }}
             aria-label="Previous image"
           >
-            ‹
+            <ChevronLeftIcon className="h-6 w-6" />
           </button>
           <button
             type="button"
@@ -66,7 +70,7 @@ export function Lightbox({ project, index, onClose, onPrev, onNext, onSelect }: 
             }}
             aria-label="Next image"
           >
-            ›
+            <ChevronRightIcon className="h-6 w-6" />
           </button>
 
           <div
@@ -97,7 +101,10 @@ export function Lightbox({ project, index, onClose, onPrev, onNext, onSelect }: 
               rel="noreferrer"
               className="mt-3 text-sm font-semibold text-white hover:underline"
             >
-              View on Behance ↗
+              <span className="inline-flex items-center gap-1.5">
+                View on Behance
+                <ArrowUpRightIcon className="h-4 w-4" />
+              </span>
             </a>
             {project.images.length > 1 ? (
               <div className="mt-4 flex max-w-full gap-2 overflow-x-auto pb-2">
